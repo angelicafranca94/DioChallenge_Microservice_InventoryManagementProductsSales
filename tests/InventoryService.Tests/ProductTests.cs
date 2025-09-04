@@ -23,7 +23,7 @@ public class ProductTests
     public void Can_Add_Product()
     {
         var db = GetDbContext();
-        var product = new Product { Id = 123, Name = "Produto A", Price = 10, Quantity = 5 };
+        var product = new Product { Id = 123, Name = "Produto A", Price = 10, Stock = 5 };
         db.Products.Add(product);
         db.SaveChanges();
 

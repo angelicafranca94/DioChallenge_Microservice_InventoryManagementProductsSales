@@ -1,8 +1,9 @@
 ﻿{
   "Routes": [
     {
-      "DownstreamPathTemplate": "/api/products/{everything}",
+      "DownstreamPathTemplate": "/{everything}",
       "DownstreamScheme": "https",
+      "SwaggerKey": "InventoryAPI",
       "DownstreamHostAndPorts": [
         {
           "Host": "localhost",
@@ -10,33 +11,45 @@
         }
       ],
       "UpstreamPathTemplate": "/products/{everything}",
-      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
-      "AuthenticationOptions": {
-        "AuthenticationProviderKey": "Bearer",
-        "AllowedScopes": []
-      }
-    },
-    {
-      "DownstreamPathTemplate": "/api/orders/{everything}",
-      "DownstreamScheme": "http",
-      "DownstreamHostAndPorts": [
-        {
-          "Host": "localhost",
-          "Port": 7141
-        }
-      ],
-      "UpstreamPathTemplate": "/orders/{everything}",
-      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
-      "AuthenticationOptions": {
-        "AuthenticationProviderKey": "Bearer",
-        "AllowedScopes": []
-      }
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ]
     }
   ],
+
+  //  "DownstreamPathTemplate": "/api/Products/{everything}",
+  //  "DownstreamScheme": "https",
+  //  "DownstreamHostAndPorts": [
+  //    {
+  //      "Host": "localhost",
+  //      "Port": 7285
+  //    }
+  //  ],
+  //  "UpstreamPathTemplate": "/Products/{everything}",
+  //  "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+  //  "AuthenticationOptions": {
+  //  //  "AuthenticationProviderKey": "Bearer",
+  //    "AllowedScopes": []
+  //  }
+  //},
+  //{
+  //  "DownstreamPathTemplate": "/api/Orders/{everything}",
+  //  "DownstreamScheme": "https",
+  //  "DownstreamHostAndPorts": [
+  //    {
+  //      "Host": "localhost",
+  //      "Port": 7141
+  //    }
+  //  ],
+  //  "UpstreamPathTemplate": "/orders/{everything}",
+  //  "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+  //  "AuthenticationOptions": {
+  //  //  "AuthenticationProviderKey": "Bearer",
+  //    "AllowedScopes": []
+  //  }
+  //}
   "SwaggerEndPoints": [
     {
       "Key": "InventoryAPI",
-      "TransformByOcelotConfig": false,
+      "TransformByOcelotConfig": true,
       "Config": [
         {
           "Name": "Inventory API",
@@ -44,17 +57,20 @@
           "Url": "https://localhost:7285/swagger/v1/swagger.json"
         }
       ]
-    },
-    {
-      "Key": "SalesAPI",
-      "TransformByOcelotConfig": false,
-      "Config": [
-        {
-          "Name": "Sales API",
-          "Version": "v1",
-          "Url": "https://localhost:7141/swagger/v1/swagger.json"
-        }
-      ]
     }
-  ]
+    //{
+    //  "Key": "SalesAPI",
+    //  "TransformByOcelotConfig": false,
+    //  "Config": [
+    //    {
+    //      "Name": "Sales API",
+    //      "Version": "v1",
+    //      "Url": "https://localhost:7141/swagger/v1/swagger.json"
+    //    }
+    //  ]
+    //}
+  ],
+  "GlobalConfiguration": {
+    "BaseUrl": "http://localhost:7132"
+  }
 }

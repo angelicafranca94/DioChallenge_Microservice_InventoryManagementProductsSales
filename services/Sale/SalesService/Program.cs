@@ -58,9 +58,9 @@ builder.Services.AddMassTransit(x =>
     });
 });
 
-builder.Services.AddHttpClient("SalesClient", client =>
+builder.Services.AddHttpClient("InventoryClient", client =>
 {
-    client.BaseAddress = new Uri("https://localhost:7141/");
+    client.BaseAddress = new Uri("https://localhost:5001/");
 }).AddPolicyHandler
     (HttpPolicyExtensions
     .HandleTransientHttpError()
@@ -82,7 +82,7 @@ builder.Services.AddSwaggerGen(c =>
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
         Name = "Authorization",
-        Type = SecuritySchemeType.ApiKey,
+        Type = SecuritySchemeType.Http,
         Scheme = "Bearer",
         BearerFormat = "JWT",
         In = ParameterLocation.Header,

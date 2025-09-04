@@ -62,18 +62,18 @@ builder.Services.AddMassTransit(x =>
     });
 });
 
-builder.Services.AddHttpClient("SalesClient", client =>
-{
-    client.BaseAddress = new Uri("https://localhost:7141/");
-}).AddPolicyHandler
-    (HttpPolicyExtensions
-    .HandleTransientHttpError()
-    .WaitAndRetryAsync(3, retryAttempt => TimeSpan.FromSeconds(Math.Pow(2, retryAttempt)),
-        onRetry: (outcome, timespan, retryAttempt, context) =>
-        {
-            Log.Warning("Retry {RetryAttempt} após falha temporária: {Exception}", retryAttempt, outcome.Exception?.Message);
-        })
-    );
+//builder.Services.AddHttpClient("SalesClient", client =>
+//{
+//    client.BaseAddress = new Uri("https://localhost:5002/");
+//}).AddPolicyHandler
+//    (HttpPolicyExtensions
+//    .HandleTransientHttpError()
+//    .WaitAndRetryAsync(3, retryAttempt => TimeSpan.FromSeconds(Math.Pow(2, retryAttempt)),
+//        onRetry: (outcome, timespan, retryAttempt, context) =>
+//        {
+//            Log.Warning("Retry {RetryAttempt} após falha temporária: {Exception}", retryAttempt, outcome.Exception?.Message);
+//        })
+//    );
 
 // Controllers + Swagger
 builder.Services.AddControllers();
@@ -86,7 +86,7 @@ builder.Services.AddSwaggerGen(c =>
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
         Name = "Authorization",
-        Type = SecuritySchemeType.ApiKey,
+        Type = SecuritySchemeType.Http,
         Scheme = "Bearer",
         BearerFormat = "JWT",
         In = ParameterLocation.Header,
@@ -105,7 +105,7 @@ builder.Services.AddSwaggerGen(c =>
                     Id = "Bearer"
                 }
             },
-            Array.Empty<string>()
+            new string[]{}
         }
     });
 });

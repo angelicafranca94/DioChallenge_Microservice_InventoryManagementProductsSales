@@ -24,14 +24,14 @@ public class OrderCreatedConsumer : IConsumer<OrderCreated>
 
             if (product != null)
             {
-                if (product.Quantity >= item.Quantity)
+                if (product.Stock >= item.Quantity)
                 {
-                    product.Quantity -= item.Quantity;
+                    product.Stock -= item.Quantity;
                     Log.Information(
                         "Produto {ProductId} atualizado. Quantidade anterior: {OldQuantity}, nova quantidade: {NewQuantity}",
                         product.Id,
-                        product.Quantity + item.Quantity,
-                        product.Quantity
+                        product.Stock + item.Quantity,
+                        product.Stock
                     );
                 }
                 else
@@ -39,7 +39,7 @@ public class OrderCreatedConsumer : IConsumer<OrderCreated>
                     Log.Warning(
                         "Estoque insuficiente para Produto {ProductId}. Estoque atual: {Quantity}, pedido: {OrderQuantity}",
                         product.Id,
-                        product.Quantity,
+                        product.Stock,
                         item.Quantity
                     );
                 }

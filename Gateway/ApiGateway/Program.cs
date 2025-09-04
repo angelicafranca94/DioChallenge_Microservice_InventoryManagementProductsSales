@@ -4,6 +4,7 @@ using Ocelot.DependencyInjection;
 using Ocelot.Middleware;
 using System.Text;
 using Serilog;
+using ApiGateway;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,7 +20,7 @@ builder.Configuration
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer("Bearer", options =>
     {
-        options.Authority = "https://localhost:5003"; // servidor de auth
+        options.Authority = "https://localhost:7190"; // servidor de auth
         options.TokenValidationParameters.ValidateAudience = false;
     });
 
@@ -35,15 +36,17 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwaggerForOcelotUI(opt =>
+    app.UseSwaggerForOcelotUI(options =>
     {
-        opt.PathToSwaggerGenerator = "/swagger/docs";
-    });
+        options.PathToSwaggerGenerator = "/swagger/docs";
+        options.ReConfigureUpstreamSwaggerJson = AlterUpstream.AlterUpstreamSwaggerJson;
+
+    }).UseOcelot().Wait();
 }
 
 app.UseSerilogRequestLogging();
 
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
 
 // Autenticação antes de passar para os microserviços
 app.UseAuthentication();

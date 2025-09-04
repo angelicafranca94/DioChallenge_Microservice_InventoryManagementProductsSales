@@ -6,6 +6,6 @@
         public string Name { get; set; } = "";  // Nome do produto
         public string Description { get; set; } = ""; // Descrição opcional
         public decimal Price { get; set; }      // Preço do produto
-        public int Quantity { get; set; }          // Quantidade em estoque
+        public int Stock { get; set; }          // Quantidade em estoque
     }
 }

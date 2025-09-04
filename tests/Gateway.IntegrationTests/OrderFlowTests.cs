@@ -57,7 +57,7 @@ public class OrderFlowTests : IClassFixture<WebApplicationFactory<Program>>
         var updatedProduct = await stockResponse.Content.ReadFromJsonAsync<ProductReadDto>();
 
         // Assert
-        updatedProduct.Quantity.Should().Be(7); // 10 - 3 = 7
+        updatedProduct.Stock.Should().Be(7); // 10 - 3 = 7
     }
 
     [Fact]
@@ -94,6 +94,6 @@ public class OrderFlowTests : IClassFixture<WebApplicationFactory<Program>>
         var stockResponse = await client.GetAsync($"/api/products/{product.Id}");
         var updatedProduct = await stockResponse.Content.ReadFromJsonAsync<ProductReadDto>();
 
-        updatedProduct.Quantity.Should().Be(2); // Estoque não foi alterado
+        updatedProduct.Stock.Should().Be(2); // Estoque não foi alterado
     }
 }

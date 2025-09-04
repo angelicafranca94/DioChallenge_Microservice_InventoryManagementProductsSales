@@ -9,7 +9,7 @@ namespace StockService.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-[Authorize]
+//[Authorize]
 public class ProductsController : ControllerBase
 {
     private readonly InventoryDbContext _db;
@@ -31,7 +31,7 @@ public class ProductsController : ControllerBase
                 Name = p.Name,
                 Description = p.Description,
                 Price = p.Price,
-                Quantity = p.Quantity
+                Stock = p.Stock
             })
             .ToList();
 
@@ -57,7 +57,7 @@ public class ProductsController : ControllerBase
             Name = product.Name,
             Description = product.Description,
             Price = product.Price,
-            Quantity = product.Quantity
+            Stock = product.Stock
         };
 
         return Ok(dto);
@@ -75,7 +75,7 @@ public class ProductsController : ControllerBase
             Name = dto.Name,
             Description = dto.Description,
             Price = dto.Price,
-            Quantity = dto.Quantity
+            Stock = dto.Quantity
         };
 
         _db.Products.Add(product);
@@ -89,7 +89,7 @@ public class ProductsController : ControllerBase
             Name = product.Name,
             Description = product.Description,
             Price = product.Price,
-            Quantity = product.Quantity
+            Stock = product.Stock
         };
 
         return CreatedAtAction(nameof(GetById), new { id = product.Id }, readDto);
@@ -111,7 +111,7 @@ public class ProductsController : ControllerBase
         product.Name = dto.Name;
         product.Description = dto.Description;
         product.Price = dto.Price;
-        product.Quantity = dto.Quantity;
+        product.Stock = dto.Quantity;
 
         _db.SaveChanges();
         Log.Information("Produto {ProductId} atualizado com sucesso", id);
